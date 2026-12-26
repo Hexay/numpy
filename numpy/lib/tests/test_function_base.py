@@ -3730,6 +3730,14 @@ class TestInterp:
         y = np.array(y, order='C').reshape(2, -1)
         assert_almost_equal(np.interp(x, xp, fp, period=360), y)
 
+    def test_period_step_function(self):
+        # gh-24632: each step is a pair of equal `xp`, whose order matters
+        x = np.arange(20, 70)
+        y = np.arange(50) % 49  # same level on both sides of the period
+        xp = np.repeat(x[:-1] + 0.5, 2)
+        fp = np.repeat(y, 2)[1:-1]
+        assert_almost_equal(np.interp(x, xp, fp, period=50), y)
+
 
 quantile_methods = [
     'inverted_cdf', 'averaged_inverted_cdf', 'closest_observation',

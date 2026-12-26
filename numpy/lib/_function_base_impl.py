@@ -1688,7 +1688,8 @@ def interp(x, xp, fp, left=None, right=None, period=None):
         # normalizing periodic boundaries
         x = x % period
         xp = xp % period
-        asort_xp = np.argsort(xp)
+        # stable, so that repeated knots keep their order
+        asort_xp = np.argsort(xp, kind='stable')
         xp = xp[asort_xp]
         fp = fp[asort_xp]
         xp = np.concatenate((xp[-1:] - period, xp, xp[0:1] + period))
